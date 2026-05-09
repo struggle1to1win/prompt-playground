@@ -1,0 +1,44 @@
+server:
+  port: 9527
+  tomcat:
+    buffer-size: 512
+
+spring:
+  application:
+    name: prompt-playground
+
+  datasource:
+    url: jdbc:h2:file:${user.home}/.prompt-playground/data
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+  mvc:
+    static-path-pattern: /**
+
+  web:
+    resources:
+      static-locations: classpath:/static/
+
+logging:
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level [%X{traceId}] %logger{36} - %msg%n"
+  level:
+    com.playground: DEBUG
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
